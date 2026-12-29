@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>دليل خدمات الإسماعيلية — معاينة التصميم الجديد</title>
+<link rel="icon" href="icons/icon.svg?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root{
+    --navy:#0A2463; --navy-2:#0E1E4A; --navy-3:#123A8F;
+    --yellow:#FFC400; --yellow-soft:#FFF3D1;
+    --bg:#F6F7FB; --card:#FFFFFF; --ink:#101828; --muted:#5B6B82;
+    --line:#E6EAF2; --blue:#2563EB; --green:#128C4B; --wa:#1FAF54;
+    --radius:20px; --shadow:0 6px 24px rgba(10,36,99,.08);
+    --shadow-sm:0 2px 10px rgba(10,36,99,.06);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0; font-family:'Rubik',system-ui,sans-serif; background:var(--bg); color:var(--ink); padding-bottom:84px}
+  a{color:inherit; text-decoration:none}
+  button{font-family:inherit; cursor:pointer; border:none; background:none}
+  img{display:block}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 16px}
+
+  /* ===== Top bar ===== */
+  .topbar{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex; align-items:center; gap:12px; padding:10px 0}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand img{width:42px; height:42px; border-radius:13px; box-shadow:var(--shadow-sm)}
+  .brand-name{font-weight:900; font-size:17px; line-height:1.15; color:var(--navy); white-space:nowrap}
+  .brand-sub{font-size:11px; font-weight:600; color:var(--muted); white-space:nowrap}
+  .top-actions{margin-inline-start:auto; display:flex; align-items:center; gap:8px}
+  .icon-btn{width:42px; height:42px; border-radius:13px; background:#fff; border:1px solid var(--line); display:grid; place-items:center; color:var(--navy)}
+  .icon-btn svg{width:20px; height:20px}
+  .add-btn{display:flex; align-items:center; gap:6px; background:var(--yellow); color:#1A1400; font-weight:800; font-size:13px; padding:0 16px; height:42px; border-radius:13px; box-shadow:0 6px 16px rgba(255,196,0,.35)}
+  .add-btn svg{width:17px; height:17px}
+  @media (max-width:560px){ .add-btn span{display:none} .add-btn{padding:0 12px} .brand-sub{display:none} }
+
+  /* ===== Hero ===== */
+  .hero{margin-top:16px; border-radius:28px; overflow:hidden; position:relative; color:#fff;
+    background:radial-gradient(600px 300px at 85% -10%, rgba(255,196,0,.28), transparent 60%),
+               radial-gradient(500px 260px at 0% 110%, rgba(37,99,235,.45), transparent 60%),
+               linear-gradient(135deg, var(--navy-2), var(--navy) 55%, var(--navy-3));
+    box-shadow:0 18px 40px rgba(10,36,99,.25)}
+  .hero-in{padding:30px 22px 24px; position:relative}
+  .hero-kicker{display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22);
+    padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; color:#FFE9A8}
+  .hero-kicker svg{width:14px; height:14px}
+  .hero h1{margin:14px 0 8px; font-size:clamp(26px,6vw,40px); font-weight:900; line-height:1.25}
+  .hero h1 .hl{color:var(--yellow)}
+  .hero p{margin:0; color:#C9D6F2; font-size:15px; font-weight:500; line-height:1.7; max-width:560px}
+  .searchbox{margin-top:20px; background:#fff; border-radius:999px; display:flex; align-items:center; gap:8px;
+    padding:6px 6px 6px 18px; box-shadow:0 12px 28px rgba(0,0,0,.22)}
+  .searchbox svg{width:20px; height:20px; color:var(--muted); flex:none}
+  .searchbox input{flex:1; border:none; outline:none; font-family:inherit; font-size:15px; font-weight:600; color:var(--ink); background:none; min-width:0}
+  .searchbox input::placeholder{color:#93A3BB; font-weight:500}
+  .search-btn{background:var(--yellow); color:#1A1400; font-weight:800; font-size:14px; padding:11px 22px; border-radius:999px; flex:none}
+  .quick-chips{display:flex; gap:8px; margin-top:16px; flex-wrap:wrap}
+  .qchip{display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25);
+    color:#fff; font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px; transition:.15s}
+  .qchip svg{width:15px; height:15px; color:var(--yellow)}
+  .qchip.active{background:var(--yellow); color:#1A1400; border-color:var(--yellow)}
+  .qchip.active svg{color:#1A1400}
+  .hero-stats{display:flex; gap:10px; margin-top:22px; flex-wrap:wrap}
+  .hstat{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.16); border-radius:16px; padding:10px 16px; min-width:104px}
+  .hstat b{display:block; font-size:20px; font-weight:900; color:#fff; line-height:1.2}
+  .hstat span{font-size:12px; font-weight:600; color:#B9C9EA}
+
+  /* ===== Sections ===== */
+  section{margin-top:34px}
+  .sec-head{display:flex; align-items:flex-end; gap:12px; margin-bottom:16px}
+  .sec-head h2{margin:0; font-size:21px; font-weight:900; color:var(--navy); display:flex; align-items:center; gap:9px}
+  .sec-head h2 .bar{width:5px; height:24px; border-radius:99px; background:var(--yellow); flex:none}
+  .sec-head p{margin:3px 0 0; font-size:13px; font-weight:500; color:var(--muted)}
+  .sec-link{margin-inline-start:auto; font-size:13px; font-weight:800; color:var(--blue); white-space:nowrap; display:inline-flex; align-items:center; gap:4px}
+  .sec-link svg{width:15px; height:15px}
+
+  /* ===== Today strip ===== */
+  .today-row{display:flex; gap:12px; overflow-x:auto; padding:2px 2px 10px; scroll-snap-type:x mandatory; scrollbar-width:none}
+  .today-row::-webkit-scrollbar{display:none}
+  .today-card{flex:0 0 240px; scroll-snap-align:start; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:16px; box-shadow:var(--shadow-sm)}
+  .today-card .t-label{display:flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:var(--muted)}
+  .today-card .t-label svg{width:16px; height:16px; color:var(--navy)}
+  .today-card .t-value{margin-top:8px; font-size:24px; font-weight:900; color:var(--navy); line-height:1.2}
+  .today-card .t-value small{font-size:13px; font-weight:700; color:var(--muted)}
+  .today-card .t-sub{margin-top:4px; font-size:12.5px; font-weight:600; color:var(--muted); line-height:1.6}
+  .today-card.navy{background:linear-gradient(135deg,var(--navy-2),var(--navy-3)); border:none; color:#fff}
+  .today-card.navy .t-label{color:#B9C9EA} .today-card.navy .t-label svg{color:var(--yellow)}
+  .today-card.navy .t-value{color:var(--yellow)} .today-card.navy .t-sub{color:#C9D6F2}
+
+  /* ===== Category tiles ===== */
+  .cats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+  @media (min-width:760px){ .cats{grid-template-columns:repeat(7,1fr)} }
+  .cat{background:var(--card); border:1.5px solid var(--line); border-radius:var(--radius); padding:16px 8px 13px;
+    display:flex; flex-direction:column; align-items:center; gap:9px; text-align:center; transition:.15s; box-shadow:var(--shadow-sm)}
+  .cat:active{transform:scale(.97)}
+  .cat.active{border-color:var(--yellow); background:#FFFBEB}
+  .cat-ic{width:52px; height:52px; border-radius:17px; background:linear-gradient(145deg,var(--navy),var(--navy-3));
+    display:grid; place-items:center; box-shadow:0 8px 18px rgba(10,36,99,.22)}
+  .cat-ic svg{width:25px; height:25px; color:var(--yellow)}
+  .cat-name{font-size:12.5px; font-weight:800; color:var(--ink); line-height:1.45; min-height:36px; display:flex; align-items:center}
+  .cat-count{font-size:11.5px; font-weight:700; color:var(--muted); background:var(--bg); padding:2px 10px; border-radius:999px}
+
+  /* ===== Service cards ===== */
+  .rail{display:flex; gap:14px; overflow-x:auto; padding:2px 2px 12px; scroll-snap-type:x mandatory; scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail .card{flex:0 0 272px; scroll-snap-align:start}
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+  @media (min-width:760px){ .grid{grid-template-columns:repeat(3,1fr)} }
+  @media (min-width:1020px){ .grid{grid-template-columns:repeat(4,1fr)} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+    box-shadow:var(--shadow-sm); display:flex; flex-direction:column; transition:.15s}
+  .card:active{transform:scale(.985)}
+  .card-photo{position:relative; aspect-ratio:16/10; background:linear-gradient(145deg,var(--navy),var(--navy-3)); overflow:hidden}
+  .card-photo img{width:100%; height:100%; object-fit:cover}
+  .card-photo .ph{position:absolute; inset:0; display:grid; place-items:center; color:rgba(255,196,0,.85)}
+  .card-photo .ph svg{width:44px; height:44px}
+  .badge-verified{position:absolute; top:10px; inset-inline-start:10px; background:rgba(10,36,99,.88); color:#fff;
+    font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; display:inline-flex; align-items:center; gap:4px}
+  .badge-verified svg{width:13px; height:13px; color:var(--yellow)}
+  .badge-open{position:absolute; bottom:10px; inset-inline-start:10px; font-size:11px; font-weight:800;
+    padding:4px 10px; border-radius:999px; display:inline-flex; align-items:center; gap:5px}
+  .badge-open .dot{width:7px; height:7px; border-radius:50%; background:currentColor}
+  .badge-open.open{background:#E7F7EE; color:var(--green)}
+  .badge-open.closed{background:#FDECEC; color:#C0392B}
+  .card-body{padding:13px 14px 14px; display:flex; flex-direction:column; gap:5px; flex:1}
+  .card-name{font-size:15.5px; font-weight:800; color:var(--ink); line-height:1.45;
+    display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
+  .card-meta{display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:12.5px; font-weight:600; color:var(--muted)}
+  .stars{display:inline-flex; align-items:center; gap:3px; color:#E8A800; font-weight:800}
+  .stars svg{width:14px; height:14px; fill:var(--yellow); color:#E8A800}
+  .area-pill{background:var(--yellow-soft); color:#8A6400; font-weight:700; padding:2px 9px; border-radius:999px; font-size:11.5px}
+  .card-addr{font-size:12.5px; font-weight:500; color:var(--muted); line-height:1.6;
+    display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
+  .card-actions{display:flex; gap:8px; margin-top:auto; padding-top:9px}
+  .act{flex:1; display:inline-flex; align-items:center; justify-content:center; gap:6px; height:40px;
+    border-radius:12px; font-size:13px; font-weight:800; transition:.15s}
+  .act svg{width:16px; height:16px}
+  .act-wa{background:var(--wa); color:#fff}
+  .act-call{background:#EEF3FE; color:var(--blue)}
+  .act-fb{background:#EAF0FE; color:#1877F2}
+
+  /* ===== Filter chips ===== */
+  .filters{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 12px; scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .fchip{flex:none; background:#fff; border:1.5px solid var(--line); color:var(--ink); font-size:13px; font-weight:700;
+    padding:9px 16px; border-radius:999px; transition:.15s}
+  .fchip.active{background:var(--navy); color:#fff; border-color:var(--navy)}
+  .results-note{font-size:13px; font-weight:700; color:var(--muted); margin:2px 0 14px}
+  .more-btn{display:block; margin:22px auto 0; background:var(--navy); color:#fff; font-weight:800; font-size:14px;
+    padding:13px 34px; border-radius:999px; box-shadow:0 10px 22px rgba(10,36,99,.25)}
+  .empty-box{background:#fff; border:1.5px dashed var(--line); border-radius:var(--radius); padding:38px 20px; text-align:center}
+  .empty-box svg{width:40px; height:40px; color:#B9C9EA; margin:0 auto 10px}
+  .empty-box b{display:block; font-size:16px; color:var(--navy); margin-bottom:5px}
+  .empty-box p{margin:0; font-size:13.5px; color:var(--muted); font-weight:500}
+
+  /* ===== Feature cards ===== */
+  .features{display:grid; gap:12px}
+  @media (min-width:760px){ .features{grid-template-columns:repeat(3,1fr)} }
+  .feature{display:flex; gap:14px; align-items:center; background:linear-gradient(135deg,var(--navy-2),var(--navy-3));
+    border-radius:var(--radius); padding:18px; color:#fff; box-shadow:var(--shadow)}
+  .feature .f-ic{flex:none; width:54px; height:54px; border-radius:17px; background:rgba(255,196,0,.16);
+    border:1px solid rgba(255,196,0,.35); display:grid; place-items:center}
+  .feature .f-ic svg{width:27px; height:27px; color:var(--yellow)}
+  .feature h3{margin:0 0 4px; font-size:16.5px; font-weight:900}
+  .feature p{margin:0; font-size:13px; font-weight:500; color:#C9D6F2; line-height:1.65}
+  .feature .f-go{margin-inline-start:auto; flex:none; width:36px; height:36px; border-radius:50%;
+    background:var(--yellow); display:grid; place-items:center; color:#1A1400}
+  .feature .f-go svg{width:18px; height:18px}
+
+  /* ===== Footer ===== */
+  footer{margin-top:44px; background:var(--navy-2); color:#C9D6F2; border-radius:28px 28px 0 0}
+  .foot-in{padding:34px 0 26px; display:grid; gap:26px}
+  @media (min-width:760px){ .foot-in{grid-template-columns:1.4fr 1fr 1fr 1fr} }
+  .foot-brand{display:flex; align-items:center; gap:11px; margin-bottom:12px}
+  .foot-brand img{width:46px; height:46px; border-radius:14px}
+  .foot-brand b{color:#fff; font-size:17px; font-weight:900}
+  footer p{margin:0; font-size:13.5px; line-height:1.8; font-weight:500}
+  footer h4{margin:0 0 13px; color:#fff; font-size:15px; font-weight:800}
+  .foot-links{display:grid; gap:9px; font-size:13.5px; font-weight:600}
+  .foot-links a:hover{color:var(--yellow)}
+  .socials{display:flex; gap:9px; margin-top:16px}
+  .socials a{width:40px; height:40px; border-radius:12px; background:rgba(255,255,255,.09); display:grid; place-items:center; color:#fff}
+  .socials svg{width:19px; height:19px}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12); padding:16px 0; font-size:12.5px; font-weight:600; text-align:center; color:#93A9D4}
+
+  /* ===== Bottom nav ===== */
+  .bottom-nav{position:fixed; bottom:0; inset-inline:0; z-index:60; background:rgba(255,255,255,.95);
+    backdrop-filter:blur(14px); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom)}
+  .bottom-nav-in{max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr)}
+  .bnav{display:flex; flex-direction:column; align-items:center; gap:3px; padding:9px 2px 8px;
+    font-size:11px; font-weight:700; color:var(--muted)}
+  .bnav svg{width:22px; height:22px}
+  .bnav.active{color:var(--navy)}
+  .bnav.active svg{color:#E8A800}
+
+  /* ===== Details sheet ===== */
+  .sheet-back{position:fixed; inset:0; background:rgba(6,15,40,.55); z-index:80; opacity:0; pointer-events:none; transition:.25s}
+  .sheet-back.show{opacity:1; pointer-events:auto}
+  .sheet{position:fixed; inset-inline:0; bottom:0; z-index:90; background:#fff; border-radius:26px 26px 0 0;
+    max-height:92dvh; overflow-y:auto; transform:translateY(105%); transition:transform .32s cubic-bezier(.32,.72,.24,1);
+    max-width:640px; margin:0 auto; box-shadow:0 -12px 44px rgba(0,0,0,.3)}
+  .sheet.show{transform:translateY(0)}
+  .sheet-photo{position:relative; aspect-ratio:16/9; background:linear-gradient(145deg,var(--navy),var(--navy-3))}
+  .sheet-photo img{width:100%; height:100%; object-fit:cover}
+  .sheet-close{position:absolute; top:14px; inset-inline-end:14px; width:38px; height:38px; border-radius:50%;
+    background:rgba(10,36,99,.75); color:#fff; display:grid; place-items:center; backdrop-filter:blur(6px)}
+  .sheet-close svg{width:19px; height:19px}
+  .sheet-body{padding:20px 20px 12px}
+  .sheet-name{font-size:22px; font-weight:900; color:var(--navy); line-height:1.35; margin:0}
+  .sheet-badges{display:flex; gap:7px; flex-wrap:wrap; margin-top:11px}
+  .sbadge{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:800; padding:5px 12px; border-radius:999px}
+  .sbadge svg{width:14px; height:14px}
+  .sbadge.navy{background:#EEF3FE; color:var(--navy)}
+  .sbadge.gold{background:var(--yellow-soft); color:#8A6400}
+  .sbadge.green{background:#E7F7EE; color:var(--green)}
+  .sbadge.red{background:#FDECEC; color:#C0392B}
+  .info-rows{margin-top:18px; display:grid; gap:4px}
+  .info-row{display:flex; align-items:center; gap:12px; padding:11px 2px; border-bottom:1px solid var(--line); font-size:14px; font-weight:600}
+  .info-row:last-child{border-bottom:none}
+  .info-row .i-ic{flex:none; width:38px; height:38px; border-radius:12px; background:var(--yellow-soft); display:grid; place-items:center}
+  .info-row .i-ic svg{width:18px; height:18px; color:#B57F00}
+  .info-row small{display:block; font-size:11.5px; font-weight:700; color:var(--muted)}
+  .sheet-actions{position:sticky; bottom:0; background:#fff; border-top:1px solid var(--line);
+    padding:13px 16px calc(13px + env(safe-area-inset-bottom)); display:flex; gap:9px}
+  .sheet-actions .act{height:50px; border-radius:15px; font-size:14px}
+
+  /* ===== Skeleton ===== */
+  .skel{border-radius:var(--radius); background:linear-gradient(100deg,#ECEFF6 40%,#F7F9FD 50%,#ECEFF6 60%);
+    background-size:200% 100%; animation:shimmer 1.3s infinite}
+  @keyframes shimmer{to{background-position:-200% 0}}
+  .preview-flag{position:fixed; top:70px; inset-inline-end:12px; z-index:70; background:var(--navy); color:var(--yellow);
+    font-size:11.5px; font-weight:800; padding:6px 13px; border-radius:999px; box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+<div class="preview-flag">معاينة التصميم الجديد</div>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#">
+      <img src="icons/icon.svg?v=2" alt="شعار دليل خدمات الإسماعيلية">
+      <span>
+        <span class="brand-name">دليل خدمات الإسماعيلية</span>
+        <span class="brand-sub" style="display:block">كل خدمات مدينتك في مكان واحد</span>
+      </span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-btn" aria-label="حسابي"><i data-lucide="user-round"></i></button>
+      <button class="add-btn"><i data-lucide="plus"></i><span>أضف خدمتك مجاناً</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-in">
+      <span class="hero-kicker"><i data-lucide="map-pin"></i> الإسماعيلية ومراكزها</span>
+      <h1>كل خدمات <span class="hl">الإسماعيلية</span><br>في مكان واحد</h1>
+      <p>أرقام وعناوين موثقة وصور حقيقية لأكتر من 340 خدمة — مطاعم، عيادات، صيانة، دليفري وأكتر. دوّر، قارن، وكلّم على طول.</p>
+      <div class="searchbox">
+        <i data-lucide="search"></i>
+        <input id="searchInput" type="search" placeholder="دوّر عن خدمة، مكان، أو منطقة">
+        <button class="search-btn" id="searchBtn">ابحث</button>
+      </div>
+      <div class="quick-chips" id="quickChips">
+        <button class="qchip" data-quick="open"><i data-lucide="clock"></i>فاتحة دلوقتي</button>
+        <button class="qchip" data-quick="h24"><i data-lucide="moon-star"></i>24 ساعة</button>
+        <button class="qchip" data-quick="top"><i data-lucide="star"></i>الأعلى تقييماً</button>
+        <button class="qchip" data-quick="emergency"><i data-lucide="siren"></i>طوارئ</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b id="statServices">—</b><span>خدمة موثقة</span></div>
+        <div class="hstat"><b>14</b><span>قسم رئيسي</span></div>
+        <div class="hstat"><b>8</b><span>مناطق ومراكز</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Today in Ismailia -->
+  <section>
+    <div class="sec-head">
+      <div>
+        <h2><span class="bar"></span>اليوم في الإسماعيلية</h2>
+        <p>الذهب والصلاة والقطارات — أهم أرقام يومك</p>
+      </div>
+    </div>
+    <div class="today-row" id="todayRow">
+      <div class="today-card navy" id="goldCard" hidden>
+        <div class="t-label"><i data-lucide="coins"></i> سعر الذهب اليوم</div>
+        <div class="t-value" id="gold21">—</div>
+        <div class="t-sub" id="goldSub">سعر استرشادي للجرام</div>
+      </div>
+      <div class="today-card" id="prayerCard" hidden>
+        <div class="t-label"><i data-lucide="moon"></i> الصلاة القادمة</div>
+        <div class="t-value" id="prayerValue">—</div>
+        <div class="t-sub" id="prayerSub"></div>
+      </div>
+      <div class="today-card" id="trainCard" hidden>
+        <div class="t-label"><i data-lucide="train-front"></i> القطار القادم للقاهرة</div>
+        <div class="t-value" id="trainValue">—</div>
+        <div class="t-sub" id="trainSub"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="catsSection">
+    <div class="sec-head">
+      <div>
+        <h2><span class="bar"></span>تصفح حسب القسم</h2>
+        <p>اختار القسم وهنوريك كل خدماته</p>
+      </div>
+    </div>
+    <div class="cats" id="catsGrid"></div>
+  </section>
+
+  <!-- Top rated -->
+  <section>
+    <div class="sec-head">
+      <div>
+        <h2><span class="bar"></span>الأعلى تقييماً</h2>
+        <p>خدمات الناس جرّبتها وقيّمتها بنفسها</p>
+      </div>
+    </div>
+    <div class="rail" id="topRail"></div>
+  </section>
+
+  <!-- Newest -->
+  <section>
+    <div class="sec-head">
+      <div>
+        <h2><span class="bar"></span>جديد في الدليل</h2>
+        <p>أحدث الخدمات اللي انضافت واتوثقت</p>
+      </div>
+    </div>
+    <div class="rail" id="newRail"></div>
+  </section>
+
+  <!-- All services -->
+  <section id="allSection">
+    <div class="sec-head">
+      <div>
+        <h2><span class="bar"></span>كل الخدمات</h2>
+        <p>صفّي حسب القسم أو دوّر بالاسم</p>
+      </div>
+    </div>
+    <div class="filters" id="filterChips"></div>
+    <p class="results-note" id="resultsNote"></p>
+    <div class="grid" id="servicesGrid"></div>
+    <div id="emptyBox"></div>
+    <button class="more-btn" id="moreBtn" hidden>عرض المزيد من الخدمات</button>
+  </section>
+
+  <!-- Features -->
+  <section>
+    <div class="sec-head">
+      <div>
+        <h2><span class="bar"></span>خدمات تانية من الدليل</h2>
+        <p>منصات بنيناها لأهل الإسماعيلية</p>
+      </div>
+    </div>
+    <div class="features">
+      <a class="feature" href="jarak.html">
+        <span class="f-ic"><i data-lucide="hand-helping"></i></span>
+        <span>
+          <h3>جارك</h3>
+          <p>محتاج خدمة من حد قريب منك؟ اطلب، واستقبل عروض من جيرانك بسعر انت تحدده.</p>
+        </span>
+        <span class="f-go"><i data-lucide="chevron-left"></i></span>
+      </a>
+      <a class="feature" href="digital-awareness.html">
+        <span class="f-ic"><i data-lucide="shield-check"></i></span>
+        <span>
+          <h3>مركز الوعي الرقمي</h3>
+          <p>احمِ حساباتك وفلوسك من النصب الإلكتروني بدروس وأدوات بسيطة ومجانية.</p>
+        </span>
+        <span class="f-go"><i data-lucide="chevron-left"></i></span>
+      </a>
+      <a class="feature" href="market.html">
+        <span class="f-ic"><i data-lucide="store"></i></span>
+        <span>
+          <h3>سوق الإسماعيلية</h3>
+          <p>بيع واشتري مستعمل، وشوف أحدث الوظايف المتاحة في المدينة.</p>
+        </span>
+        <span class="f-go"><i data-lucide="chevron-left"></i></span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <div class="foot-brand">
+        <img src="icons/icon.svg?v=2" alt="شعار دليل خدمات الإسماعيلية">
+        <b>دليل خدمات الإسماعيلية</b>
+      </div>
+      <p>منصة محلية بتجمع خدمات الإسماعيلية ومراكزها في مكان واحد — بيانات موثقة وصور حقيقية وتواصل مباشر مع كل خدمة.</p>
+      <div class="socials">
+        <a href="#" aria-label="فيسبوك"><i data-lucide="facebook"></i></a>
+        <a href="#" aria-label="إنستجرام"><i data-lucide="instagram"></i></a>
+        <a href="#" aria-label="واتساب"><i data-lucide="message-circle"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>أقسام الدليل</h4>
+      <div class="foot-links" id="footCats"></div>
+    </div>
+    <div>
+      <h4>روابط سريعة</h4>
+      <div class="foot-links">
+        <a href="jarak.html">جارك</a>
+        <a href="digital-awareness.html">مركز الوعي الرقمي</a>
+        <a href="market.html">سوق الإسماعيلية</a>
+        <a href="#allSection">كل الخدمات</a>
+      </div>
+    </div>
+    <div>
+      <h4>تواصل معنا</h4>
+      <div class="foot-links">
+        <a href="https://wa.me/201117543009" target="_blank" rel="noopener">واتساب: 01117543009</a>
+        <a href="#catsSection">أضف خدمتك مجاناً</a>
+        <a href="#allSection">بلّغ عن بيانات غلط</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">دليل خدمات الإسماعيلية © 2026 — صُنع بحب في الإسماعيلية</div>
+</footer>
+
+<nav class="bottom-nav">
+  <div class="bottom-nav-in">
+    <a class="bnav active" href="#"><i data-lucide="house"></i>الرئيسية</a>
+    <a class="bnav" href="#catsSection"><i data-lucide="layout-grid"></i>الأقسام</a>
+    <a class="bnav" href="#allSection"><i data-lucide="search"></i>ابحث</a>
+    <a class="bnav" href="#"><i data-lucide="bookmark"></i>المحفوظات</a>
+    <a class="bnav" href="https://wa.me/201117543009" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>تواصل</a>
+  </div>
+</nav>
+
+<div class="sheet-back" id="sheetBack"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div id="sheetContent"></div>
+</div>
+
+<script>
+const GROUPS = [
+  { id:'food', name:'الأغذية والمشروبات', icon:'utensils' },
+  { id:'delivery', name:'دليفري', icon:'bike' },
+  { id:'fashion', name:'الملابس والأزياء', icon:'shirt' },
+  { id:'health', name:'الصحة والطب', icon:'stethoscope' },
+  { id:'education', name:'التعليم والأدوات المكتبية', icon:'book-open' },
+  { id:'beauty', name:'الجمال والعناية الشخصية', icon:'sparkles' },
+  { id:'home', name:'المنزل والأثاث والأجهزة', icon:'sofa' },
+  { id:'maintenance', name:'الصيانة والمقاولات والتشطيبات', icon:'wrench' },
+  { id:'automotive', name:'السيارات والنقل', icon:'car' },
+  { id:'tech', name:'التكنولوجيا والاتصالات', icon:'smartphone' },
+  { id:'professional', name:'الخدمات المهنية والمالية', icon:'briefcase' },
+  { id:'entertainment', name:'الترفيه والحيوانات الأليفة', icon:'gamepad-2' },
+  { id:'factories', name:'مصانع وشركات', icon:'factory' },
+  { id:'government', name:'خدمات حكومية', icon:'landmark' }
+];
+const groupName = (id) => (GROUPS.find(g => g.id === id) || {}).name || '';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const digits = (s) => String(s || '').replace(/\D/g, '');
+
+let services = [];
+const state = { group: 'all', quick: null, query: '', shown: 48 };
+
+function openState(s) {
+  const o = Number(s.openHour ?? 9), c = Number(s.closeHour ?? 23);
+  if (o === 0 && c === 24) return { open: true, label: 'مفتوح 24 ساعة' };
+  const now = new Date();
+  const h = now.getHours() + now.getMinutes() / 60;
+  const open = c > o ? (h >= o && h < c) : (h >= o || h < c);
+  return open ? { open: true, label: 'فاتح دلوقتي' } : { open: false, label: 'مغلق دلوقتي' };
+}
+function waNumber(s) {
+  const w = digits(s.whatsapp);
+  if (w) return w.startsWith('20') ? w : '20' + w.replace(/^0/, '');
+  const p = digits(s.phone);
+  if (/^01\d{9}$/.test(p)) return '20' + p.slice(1);
+  return '';
+}
+function fmtHour(h) {
+  h = Number(h);
+  if (h === 24 || h === 0) return '12 ليلاً';
+  if (h === 12) return '12 ظهراً';
+  return h < 12 ? h + ' صباحاً' : (h - 12) + ' مساءً';
+}
+
+function cardHtml(s) {
+  const st = openState(s);
+  const wa = waNumber(s);
+  const photo = s.imageUrl
+    ? `<img src="${esc(s.imageUrl)}" alt="${esc(s.name)}" loading="lazy" onerror="this.remove()">`
+    : `<span class="ph"><i data-lucide="store"></i></span>`;
+  const rating = Number(s.rating || 5);
+  const reviews = Number(s.reviewsCount || 1);
+  return `
+  <article class="card" data-open="${esc(s.id)}">
+    <div class="card-photo">
+      ${photo}
+      ${s.verified ? `<span class="badge-verified"><i data-lucide="badge-check"></i>موثق</span>` : ''}
+      <span class="badge-open ${st.open ? 'open' : 'closed'}"><span class="dot"></span>${st.label}</span>
+    </div>
+    <div class="card-body">
+      <div class="card-name">${esc(s.name)}</div>
+      <div class="card-meta">
+        <span class="stars"><i data-lucide="star"></i>${rating.toFixed(1)}</span>
+        <span>(${reviews} تقييم)</span>
+        ${s.area ? `<span class="area-pill">${esc(s.area)}</span>` : ''}
+      </div>
+      <div class="card-addr">${esc(s.address || groupName(s.category))}</div>
+      <div class="card-actions">
+        ${wa ? `<a class="act act-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><i data-lucide="message-circle"></i>واتساب</a>` : ''}
+        ${!wa && s.facebook ? `<a class="act act-fb" href="${esc(s.facebook)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><i data-lucide="facebook"></i>فيسبوك</a>` : ''}
+        ${s.phone ? `<a class="act act-call" href="tel:${digits(s.phone)}" onclick="event.stopPropagation()"><i data-lucide="phone"></i>اتصال</a>` : ''}
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderCats() {
+  const counts = {};
+  services.forEach(s => { counts[s.category] = (counts[s.category] || 0) + 1; });
+  document.getElementById('catsGrid').innerHTML = GROUPS.map(g => `
+    <button class="cat ${state.group === g.id ? 'active' : ''}" data-cat="${g.id}">
+      <span class="cat-ic"><i data-lucide="${g.icon}"></i></span>
+      <span class="cat-name">${g.name}</span>
+      <span class="cat-count">${counts[g.id] || 0} خدمة</span>
+    </button>`).join('');
+  document.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+    state.group = state.group === b.dataset.cat ? 'all' : b.dataset.cat;
+    state.shown = 48;
+    renderAll();
+    document.getElementById('allSection').scrollIntoView({ behavior: 'smooth' });
+  }));
+  document.getElementById('footCats').innerHTML = GROUPS.slice(0, 6).map(g =>
+    `<a href="#allSection" data-footcat="${g.id}">${g.name}</a>`).join('');
+  document.querySelectorAll('[data-footcat]').forEach(a => a.addEventListener('click', () => {
+    state.group = a.dataset.footcat; state.shown = 48; renderAll();
+  }));
+}
+
+function renderFilters() {
+  const chips = [{ id: 'all', name: 'الكل' }, ...GROUPS];
+  document.getElementById('filterChips').innerHTML = chips.map(g =>
+    `<button class="fchip ${state.group === g.id ? 'active' : ''}" data-f="${g.id}">${g.name}</button>`).join('');
+  document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
+    state.group = b.dataset.f; state.shown = 48; renderAll();
+  }));
+}
+
+function filtered() {
+  const q = state.query.trim().toLowerCase();
+  return services.filter(s => {
+    if (state.group !== 'all' && s.category !== state.group) return false;
+    if (state.quick === 'open' && !openState(s).open) return false;
+    if (state.quick === 'h24' && !(Number(s.openHour) === 0 && Number(s.closeHour) === 24)) return false;
+    if (state.quick === 'top' && !(Number(s.rating || 0) >= 4 && (Number(s.reviewsCount || 0) > 1 || Number(s.rating) !== 5))) return false;
+    if (state.quick === 'emergency' && !s.isEmergency) return false;
+    if (q) {
+      const hay = `${s.name} ${s.area} ${s.address} ${s.tags} ${groupName(s.category)}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderGrid() {
+  const list = filtered();
+  const grid = document.getElementById('servicesGrid');
+  const empty = document.getElementById('emptyBox');
+  document.getElementById('resultsNote').textContent =
+    list.length ? `عرض ${Math.min(state.shown, list.length)} من ${list.length} خدمة` : '';
+  grid.innerHTML = list.slice(0, state.shown).map(cardHtml).join('');
+  empty.innerHTML = list.length ? '' : `
+    <div class="empty-box">
+      <i data-lucide="search-x"></i>
+      <b>مفيش خدمات مطابقة</b>
+      <p>جرّب كلمة بحث مختلفة أو شيل الفلاتر وشوف كل الخدمات.</p>
+    </div>`;
+  const more = document.getElementById('moreBtn');
+  more.hidden = list.length <= state.shown;
+  bindCards(grid);
+  lucide.createIcons();
+}
+
+function bindCards(root) {
+  root.querySelectorAll('[data-open]').forEach(el =>
+    el.addEventListener('click', () => openSheet(el.dataset.open)));
+}
+
+function renderRails() {
+  const top = services
+    .filter(s => Number(s.rating || 0) >= 4 && (Number(s.reviewsCount || 0) > 1 || Number(s.rating) !== 5))
+    .sort((a, b) => (Number(b.rating) - Number(a.rating)) || (Number(b.reviewsCount) - Number(a.reviewsCount)))
+    .slice(0, 10);
+  const newest = [...services]
+    .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')))
+    .slice(0, 10);
+  const topRail = document.getElementById('topRail');
+  const newRail = document.getElementById('newRail');
+  topRail.innerHTML = top.map(cardHtml).join('');
+  newRail.innerHTML = newest.map(cardHtml).join('');
+  bindCards(topRail); bindCards(newRail);
+}
+
+function renderAll() {
+  renderCats();
+  renderFilters();
+  renderGrid();
+}
+
+/* ===== Details sheet ===== */
+function openSheet(id) {
+  const s = services.find(x => x.id === id);
+  if (!s) return;
+  const st = openState(s);
+  const wa = waNumber(s);
+  const rating = Number(s.rating || 5);
+  const reviews = Number(s.reviewsCount || 1);
+  document.getElementById('sheetContent').innerHTML = `
+    <div class="sheet-photo">
+      ${s.imageUrl ? `<img src="${esc(s.imageUrl)}" alt="${esc(s.name)}">` : ''}
+      <button class="sheet-close" id="sheetClose" aria-label="إغلاق"><i data-lucide="x"></i></button>
+    </div>
+    <div class="sheet-body">
+      <h3 class="sheet-name">${esc(s.name)}</h3>
+      <div class="sheet-badges">
+        ${s.verified ? `<span class="sbadge navy"><i data-lucide="badge-check"></i>خدمة موثقة</span>` : ''}
+        <span class="sbadge gold"><i data-lucide="star"></i>${rating.toFixed(1)} (${reviews} تقييم)</span>
+        <span class="sbadge ${st.open ? 'green' : 'red'}"><i data-lucide="clock"></i>${st.label}</span>
+        ${s.area ? `<span class="sbadge navy"><i data-lucide="map-pin"></i>${esc(s.area)}</span>` : ''}
+      </div>
+      <div class="info-rows">
+        <div class="info-row"><span class="i-ic"><i data-lucide="layout-grid"></i></span>
+          <span><small>القسم</small>${esc(groupName(s.category))}</span></div>
+        ${s.address ? `<div class="info-row"><span class="i-ic"><i data-lucide="map-pin"></i></span>
+          <span><small>العنوان</small>${esc(s.address)}</span></div>` : ''}
+        <div class="info-row"><span class="i-ic"><i data-lucide="clock"></i></span>
+          <span><small>مواعيد العمل</small>${Number(s.openHour) === 0 && Number(s.closeHour) === 24 ? 'مفتوح 24 ساعة' : 'من ' + fmtHour(s.openHour ?? 9) + ' إلى ' + fmtHour(s.closeHour ?? 23)}</span></div>
+        ${s.phone ? `<div class="info-row"><span class="i-ic"><i data-lucide="phone"></i></span>
+          <span><small>رقم التواصل</small><span dir="ltr">${esc(s.phone)}</span></span></div>` : ''}
+      </div>
+    </div>
+    <div class="sheet-actions">
+      ${wa ? `<a class="act act-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>واتساب</a>` : ''}
+      ${s.phone ? `<a class="act act-call" href="tel:${digits(s.phone)}"><i data-lucide="phone"></i>اتصال</a>` : ''}
+      ${s.facebook ? `<a class="act act-fb" href="${esc(s.facebook)}" target="_blank" rel="noopener"><i data-lucide="facebook"></i>فيسبوك</a>` : ''}
+      <button class="act act-call" id="shareBtn"><i data-lucide="share-2"></i>مشاركة</button>
+    </div>`;
+  document.getElementById('sheet').classList.add('show');
+  document.getElementById('sheetBack').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  lucide.createIcons();
+  document.getElementById('sheetClose').addEventListener('click', closeSheet);
+  document.getElementById('shareBtn').addEventListener('click', async () => {
+    const url = 'https://ismailiahub.com/services/' + s.id + '.html';
+    if (navigator.share) { try { await navigator.share({ title: s.name, url }); } catch (e) {} }
+    else { try { await navigator.clipboard.writeText(url); } catch (e) {} }
+  });
+}
+function closeSheet() {
+  document.getElementById('sheet').classList.remove('show');
+  document.getElementById('sheetBack').classList.remove('show');
+  document.body.style.overflow = '';
+}
+document.getElementById('sheetBack').addEventListener('click', closeSheet);
+
+/* ===== Search + quick chips ===== */
+const searchInput = document.getElementById('searchInput');
+function applySearch() {
+  state.query = searchInput.value;
+  state.shown = 48;
+  renderGrid();
+  document.getElementById('allSection').scrollIntoView({ behavior: 'smooth' });
+}
+document.getElementById('searchBtn').addEventListener('click', applySearch);
+searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') applySearch(); });
+searchInput.addEventListener('input', () => { state.query = searchInput.value; state.shown = 48; renderGrid(); });
+document.querySelectorAll('[data-quick]').forEach(b => b.addEventListener('click', () => {
+  state.quick = state.quick === b.dataset.quick ? null : b.dataset.quick;
+  document.querySelectorAll('[data-quick]').forEach(x => x.classList.toggle('active', x.dataset.quick === state.quick));
+  state.shown = 48;
+  renderGrid();
+  document.getElementById('allSection').scrollIntoView({ behavior: 'smooth' });
+}));
+document.getElementById('moreBtn').addEventListener('click', () => { state.shown += 48; renderGrid(); });
+
+/* ===== Data ===== */
+function parseDoc(doc) {
+  const f = doc.fields || {};
+  const str = k => (f[k] && f[k].stringValue) || '';
+  const num = k => f[k] ? Number(f[k].integerValue ?? f[k].doubleValue ?? 0) : undefined;
+  return {
+    id: doc.name.split('/').pop(),
+    name: str('name'), category: str('category'), subcategory: str('subcategory'),
+    area: str('area'), address: str('address'), phone: str('phone'),
+    whatsapp: str('whatsapp'), facebook: str('facebook'), imageUrl: str('imageUrl'),
+    tags: str('tags'), rating: num('rating'), reviewsCount: num('reviewsCount'),
+    openHour: num('openHour'), closeHour: num('closeHour'),
+    verified: !!(f.verified && f.verified.booleanValue),
+    isEmergency: !!(f.isEmergency && f.isEmergency.booleanValue),
+    createdAt: (f.createdAt && f.createdAt.timestampValue) || ''
+  };
+}
+async function loadServices() {
+  const base = 'https://firestore.googleapis.com/v1/projects/ismailia-hub/databases/(default)/documents/services';
+  let url = base + '?pageSize=300';
+  const all = [];
+  while (url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('load failed');
+    const data = await res.json();
+    (data.documents || []).forEach(d => all.push(parseDoc(d)));
+    url = data.nextPageToken ? base + '?pageSize=300&pageToken=' + encodeURIComponent(data.nextPageToken) : null;
+  }
+  return all.filter(s => s.name);
+}
+
+/* ===== Today strip: gold / prayer / trains ===== */
+async function loadGold() {
+  try {
+    const res = await fetch('https://alyawmgold.com/api/v1/spot/latest?country=EG');
+    const d = await res.json();
+    const k21 = d.localGoldEstimate && d.localGoldEstimate.karat21;
+    const k24 = d.localGoldEstimate && d.localGoldEstimate.karat24;
+    if (!k21) return;
+    document.getElementById('gold21').innerHTML =
+      'عيار 21: ' + Number(k21).toLocaleString('en-US') + ' <small>ج.م</small>';
+    document.getElementById('goldSub').textContent =
+      (k24 ? 'عيار 24: ' + Number(k24).toLocaleString('en-US') + ' ج.م — ' : '') + 'سعر استرشادي للجرام';
+    document.getElementById('goldCard').hidden = false;
+    lucide.createIcons();
+  } catch (e) {}
+}
+async function loadPrayer() {
+  try {
+    const res = await fetch('https://api.aladhan.com/v1/timings?latitude=30.5965&longitude=32.2715&method=5');
+    const d = await res.json();
+    const t = d.data.timings;
+    const names = [['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+    const now = new Date();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    let next = null;
+    for (const [key, label] of names) {
+      const [h, m] = t[key].split(':').map(Number);
+      if (h * 60 + m > mins) { next = { label, time: t[key], diff: h * 60 + m - mins }; break; }
+    }
+    if (!next) {
+      const [h, m] = t.Fajr.split(':').map(Number);
+      next = { label: 'الفجر', time: t.Fajr, diff: (24 * 60 - mins) + h * 60 + m };
+    }
+    const hh = Math.floor(next.diff / 60), mm = next.diff % 60;
+    document.getElementById('prayerValue').textContent = next.label + ' ' + next.time;
+    document.getElementById('prayerSub').textContent =
+      'متبقي ' + (hh ? hh + ' ساعة و ' : '') + mm + ' دقيقة — بتوقيت الإسماعيلية';
+    document.getElementById('prayerCard').hidden = false;
+    lucide.createIcons();
+  } catch (e) {}
+}
+async function loadTrains() {
+  try {
+    const res = await fetch('data/trains.json');
+    const d = await res.json();
+    const dir = (d.directions || []).find(x => x.id === 'ismailia-cairo') || (d.directions || [])[0];
+    if (!dir) return;
+    const now = new Date();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+    const sorted = [...dir.trains].sort((a, b) => toMin(a.dep) - toMin(b.dep));
+    const next = sorted.find(t => toMin(t.dep) > mins) || sorted[0];
+    document.getElementById('trainValue').textContent = next.dep;
+    document.getElementById('trainSub').textContent =
+      'قطار ' + next.no + ' — ' + next.type + ' — يوصل القاهرة ' + next.arr;
+    document.getElementById('trainCard').hidden = false;
+    lucide.createIcons();
+  } catch (e) {}
+}
+
+/* ===== Boot ===== */
+function skeletons() {
+  const sk = '<div class="skel" style="height:250px"></div>';
+  document.getElementById('servicesGrid').innerHTML = sk.repeat(6);
+  document.getElementById('topRail').innerHTML = sk.repeat(3);
+  document.getElementById('newRail').innerHTML = sk.repeat(3);
+}
+(async function init() {
+  lucide.createIcons();
+  skeletons();
+  loadGold(); loadPrayer(); loadTrains();
+  try {
+    services = await loadServices();
+    document.getElementById('statServices').textContent = services.length;
+    renderRails();
+    renderAll();
+  } catch (e) {
+    document.getElementById('servicesGrid').innerHTML = '';
+    document.getElementById('emptyBox').innerHTML = `
+      <div class="empty-box">
+        <i data-lucide="wifi-off"></i>
+        <b>حصلت مشكلة في تحميل الخدمات</b>
+        <p>اتأكد من النت وحدّث الصفحة.</p>
+      </div>`;
+    lucide.createIcons();
+  }
+})();
+</script>
+</body>
+</html>
